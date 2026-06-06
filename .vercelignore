@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.vercel
+.playwright-cli
+output
+references
+madhav assests
+presentation-html
+*.log
