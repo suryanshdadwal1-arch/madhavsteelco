@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
 
 const navItems = [
-  { label: "About us", href: "/about-us" },
-  { label: "Products & Capabilities", href: "/#what-we-do" },
-  { label: "Manufacturing & Quality", href: "/#manufacturing" },
-  { label: "EPC", href: "/#epc" },
-  { label: "CSR", href: "/csr" },
-  { label: "People", href: "/people" },
-  { label: "Contact us", href: "#contact" },
+  { label: "About us", href: "#", disabled: true },
+  { label: "Products & Capabilities", href: "/#what-we-do", disabled: false },
+  { label: "Manufacturing & Quality", href: "/#manufacturing", disabled: false },
+  { label: "EPC", href: "/#epc", disabled: false },
+  { label: "CSR", href: "#", disabled: true },
+  { label: "People", href: "#", disabled: true },
+  { label: "Contact us", href: "#contact", disabled: false },
 ] as const;
 
 export function SiteHeader({
@@ -31,6 +32,11 @@ export function SiteHeader({
   }, []);
 
   const solid = scrolled || open;
+  const stopDisabledNav = (event: MouseEvent<HTMLAnchorElement>, disabled?: boolean) => {
+    if (disabled) {
+      event.preventDefault();
+    }
+  };
 
   return (
     <header
@@ -48,7 +54,10 @@ export function SiteHeader({
             <Link
               key={item.label}
               href={item.href}
-              className="t-nav-label transition hover:text-industrial"
+              className={`t-nav-label transition hover:text-industrial ${
+                item.label === "About us" ? "nav-disabled-about" : ""
+              }`}
+              onClick={(event) => stopDisabledNav(event, item.disabled)}
             >
               {item.label}
             </Link>
@@ -71,8 +80,13 @@ export function SiteHeader({
               <Link
               key={item.label}
               href={item.href}
-                className="t-nav-label py-2 text-navy"
-                onClick={() => setOpen(false)}
+                className={`t-nav-label py-2 text-navy ${item.label === "About us" ? "nav-disabled-about" : ""}`}
+                onClick={(event) => {
+                  stopDisabledNav(event, item.disabled);
+                  if (!item.disabled) {
+                    setOpen(false);
+                  }
+                }}
               >
                 {item.label}
               </Link>

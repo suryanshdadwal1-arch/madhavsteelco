@@ -44,7 +44,7 @@ export const homeContent = {
   },
   trustedClients: {
     heading: "Trusted by Leading Clients",
-    labels: ["PGCIL", "Indian Railways", "PSPCL", "HVPN", "FICCI"],
+    labels: ["PGCIL", "Indian Railways", "PSPCL", "HVPN"],
   },
   sectors: {
     heading: "Sectors we Serve",
